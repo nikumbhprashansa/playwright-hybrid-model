@@ -67,9 +67,9 @@ pipeline {
             // Publish Allure Report (requires Allure Jenkins Plugin)
            // allure includeProperties: false, results: [[path: 'allure-results']]
             allure(
-            results: [[path: 'allure-results']],
-            // This 'tool' value must match the 'Name' in Global Tool Configuration
-            tool: 'AllureCommandline' 
+           commandline: 'AllureCommandline', 
+           results: [[path: 'allure-results']],
+           includeProperties: false 
         )
 
             // Publish HTML Report (requires HTML Publisher Plugin)
