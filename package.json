@@ -6,7 +6,6 @@
   "scripts": {
     "test": "npx playwright test",
     "test:dev": "cross-env ENV=dev npx playwright test",
-    "test:trial": "cross-env ENV=trial npx playwright test",
     "test:prod": "cross-env ENV=prod npx playwright test",
     "test:headed": "npx playwright test --headed",
     "test:smoke": "npx playwright test --grep @smoke",

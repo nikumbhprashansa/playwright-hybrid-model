@@ -21,7 +21,6 @@ class CustomReporter {
     this.startTime = null;
     this.endTime = null;
   }
-
   /**
    * Called once before running tests
    */
