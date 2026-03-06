@@ -56,6 +56,8 @@ pipeline {
 
     post {
         always {
+
+           
             // Archive test artifacts
             archiveArtifacts artifacts: 'test-results/**', allowEmptyArchive: true
             archiveArtifacts artifacts: 'playwright-report/**', allowEmptyArchive: true
@@ -63,7 +65,12 @@ pipeline {
             archiveArtifacts artifacts: 'custom-report/**', allowEmptyArchive: true
 
             // Publish Allure Report (requires Allure Jenkins Plugin)
-            allure includeProperties: false, results: [[path: 'allure-results']]
+           // allure includeProperties: false, results: [[path: 'allure-results']]
+            allure(
+            results: [[path: 'allure-results']],
+            // This 'tool' value must match the 'Name' in Global Tool Configuration
+            tool: 'AllureCommandline' 
+        )
 
             // Publish HTML Report (requires HTML Publisher Plugin)
             publishHTML(target: [
